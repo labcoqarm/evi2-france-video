@@ -1,0 +1,6 @@
+# Vidéos (exports GEE et vidéo finale, environ 160 Mo) : recréées par les deux scripts
+*.mp4
+
+# Fichiers internes de Python et Spyder
+__pycache__/
+.spyproject/
