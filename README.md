@@ -4,6 +4,12 @@ Une vidéo de l'indice de végétation EVI2, composite par composite, sur la Fra
 
 ![Une année de la vidéo (2023)](figures/annee_2023.gif)
 
+
+
+https://github.com/user-attachments/assets/ac81c831-0218-4a68-a0e2-0dd2c38fa332
+
+
+
 **[Télécharger la vidéo complète en pleine qualité](https://github.com/labcoqarm/evi2-france-video/releases/latest/download/france_evi2.mp4)** (MP4, 1080 x 1080, 67 Mo)
 
 ## Ce que montre la vidéo
