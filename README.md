@@ -4,6 +4,8 @@ Une vidéo de l'indice de végétation EVI2, composite par composite, sur la Fra
 
 ![Une année de la vidéo (2023)](figures/annee_2023.gif)
 
+**[Télécharger la vidéo complète en pleine qualité](https://github.com/labcoqarm/evi2-france-video/releases/latest/download/france_evi2.mp4)** (MP4, 1080 x 1080, 67 Mo)
+
 ## Ce que montre la vidéo
 
 Chaque image est un composite MODIS de 16 jours : 614 composites, du 18 février 2000 au 16 octobre 2026. Plus le vert est foncé, plus la végétation est active. On suit le cycle des saisons, les cultures moissonnées l'été, la neige sur les Alpes et les Pyrénées, et les années sèches.
