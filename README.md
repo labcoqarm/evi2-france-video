@@ -31,10 +31,10 @@ La vidéo est carrée (1080 x 1080 px) pour rester lisible sur un téléphone co
 
 ## Refaire la vidéo
 
-1. **Masques (GEE, environ 2 min).** Colle `france_evi2_video.js` dans le Code Editor de Google Earth Engine. Remplace `assetDir` par ton propre projet Cloud, laisse `etape: 1`, clique sur Run puis sur Run all dans Tasks.
-2. **Vidéos (GEE, de 2 à 5 h).** Passe à `etape: 2` et relance. Le script crée 36 tâches (6 territoires × 6 tranches de 5 ans) et le CSV des dates, qui arrivent dans le dossier `GEE_exports` de Google Drive.
-3. **Téléchargement.** Télécharge ce dossier Drive dans `GEE_exports/` à côté des scripts. Les sous-dossiers du zip de Drive sont acceptés.
-4. **Montage (Python, environ 5 min).** Installe les dépendances avec `pip install imageio imageio-ffmpeg pillow matplotlib numpy`, puis lance `python habillage_video.py`. Sans argument, le script prend `GEE_exports` et le CSV trouvé dedans, ce qui permet de le lancer avec le bouton Run de Spyder.
+1. Masques (GEE, environ 2 min). Colle `france_evi2_video.js` dans le Code Editor de Google Earth Engine. Remplace `assetDir` par ton propre projet Cloud, laisse `etape: 1`, clique sur Run puis sur Run all dans Tasks.
+2. Vidéos (GEE, de 2 à 5 h). Passe à `etape: 2` et relance. Le script crée 36 tâches (6 territoires × 6 tranches de 5 ans) et le CSV des dates, qui arrivent dans le dossier `GEE_exports` de Google Drive.
+3. Téléchargement. Télécharge ce dossier Drive dans `GEE_exports/` à côté des scripts. Les sous-dossiers du zip de Drive sont acceptés.
+4. Montage (Python, environ 5 min). Installe les dépendances avec `pip install imageio imageio-ffmpeg pillow matplotlib numpy`, puis lance `python habillage_video.py`. Sans argument, le script prend `GEE_exports` et le CSV trouvé dedans, ce qui permet de le lancer avec le bouton Run de Spyder.
 
 `python habillage_video.py --max 10` fait un essai rapide sur 10 composites. `--cps 3` ralentit la vidéo, et `--sans-echelle` et `--sans-nord` retirent les barres d'échelle et les flèches du nord.
 
