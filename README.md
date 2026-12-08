@@ -4,11 +4,7 @@ Une vidéo de l'indice de végétation EVI2, composite par composite, sur la Fra
 
 ![Une année de la vidéo (2023)](figures/annee_2023.gif)
 
-
-
 https://github.com/user-attachments/assets/ac81c831-0218-4a68-a0e2-0dd2c38fa332
-
-
 
 **[Télécharger la vidéo complète en pleine qualité](https://github.com/labcoqarm/evi2-france-video/releases/latest/download/france_evi2.mp4)** (MP4, 1080 x 1080, 67 Mo)
 
@@ -18,7 +14,7 @@ Chaque image est un composite MODIS de 16 jours : 614 composites, du 18 février
 
 ![Juillet 2022](figures/apercu.png)
 
-En juillet 2022, pendant la sécheresse, toute la moitié ouest de la métropole a jauni. Dans le même temps, la Guyane reste d'un vert uniforme.
+En juillet 2022, pendant la sécheresse, les plaines de l'ouest et du centre jaunissent, de la Bretagne au Bassin aquitain, quand le Massif central et l'est restent verts. Dans le même temps, la Guyane reste d'un vert uniforme.
 
 La vidéo est carrée (1080 x 1080 px) pour rester lisible sur un téléphone comme sur un ordinateur. Elle dure 2 min 38 s, avec 4 composites par seconde, soit environ 6 s par année.
 
@@ -55,6 +51,6 @@ figures/               image et GIF du README
 
 ## Sources
 
-NASA LP DAAC (MODIS MOD13Q1 v6.1), US Dept. of State (LSIB 2017), JRC (Global Surface Water). Jiang Z., Huete A., Didan K., Miura T. (2008), Development of a two-band enhanced vegetation index without a blue band, *Remote Sensing of Environment*, 112(10), 3833-3845.
+NASA LP DAAC (MODIS MOD13Q1 v6.1), US Dept. of State (LSIB 2017), JRC (Global Surface Water). MODIS est diffusé sans restriction d'usage par la NASA, la LSIB est dans le domaine public, Global Surface Water est réutilisable librement avec mention de la source (Commission européenne). Jiang Z., Huete A., Didan K., Miura T. (2008), Development of a two-band enhanced vegetation index without a blue band, *Remote Sensing of Environment*, 112(10), 3833-3845.
 
 Réalisation : Armand Lecoq, 2026.

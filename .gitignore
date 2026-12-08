@@ -4,3 +4,4 @@
 # Fichiers internes de Python et Spyder
 __pycache__/
 .spyproject/
+*.pdf

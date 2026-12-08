@@ -241,7 +241,7 @@ ZONE_RE = re.compile(r'_(FRA|GLP|GUF|MTQ|REU|MYT)_\d{4}', re.I)
 
 
 def list_inputs(sources):
-    """Dossiers, motifs (*.mp4, utile sous Windows) ou fichiers -> {zone: [mp4 triés]}."""
+    """Dossiers, motifs (*.mp4, utile sous Windows) ou fichiers, regroupés en {zone: [mp4 triés]}."""
     files = []
     for src in sources:
         if os.path.isdir(src): # cherche aussi dans les sous-dossiers (zip Drive)
@@ -314,7 +314,7 @@ def main():
     if not groups:
         p.error('aucune vidéo france_evi2_<ZONE>_<ANNEE>.mp4 trouvée')
     for k in PANELS:
-        print(f'{k} : {len(groups.get(k, []))} fichier(s)' + ('' if k in groups else '  -> cartouche vide'))
+        print(f'{k} : {len(groups.get(k, []))} fichier(s)' + ('' if k in groups else ' (cartouche vide)'))
     print('La vidéo s\'arrête à la fin du territoire le plus court.')
     dates = read_dates(csv_path)
     frames_in = canvas_frames(groups)
