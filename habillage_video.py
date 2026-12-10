@@ -46,7 +46,7 @@ PALETTE = ['f5ebad', 'e1cd73', 'c3b73b', '98a512', '6a9508', '39831c', '116d2a',
 EVI2_MIN, EVI2_MAX = 0.0, 0.7
 COL = dict(bg='#12161b', border='#3a424c', text='#f2f4f5', muted='#9aa5b1', faint='#5f6a75', accent='#98a512', nodata='#5b636d', snow='#dde8f2')
 
-SOURCES = 'Sources : NASA LP DAAC (MODIS MOD13Q1 v6.1), US Dept. of State (LSIB 2017), JRC (Global Surface Water) | Réalisation : A. Lecoq, 2026'
+SOURCES = 'Sources : NASA LP DAAC (MODIS MOD13Q1 v6.1), US Dept. of State (LSIB 2017), JRC (Global Surface Water). Réalisation : A. Lecoq, 2026'
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
@@ -91,7 +91,7 @@ def wrap(d, text, f, width):
             line = w
         else:
             line = f'{line} {w}'.strip()
-    return [ln.rstrip(' |') for ln in lines + [line]] # pas de « | » orphelin en fin de ligne
+    return lines + [line]
 
 
 def place_scale_bar(key, cell, mpp, land):
@@ -259,7 +259,8 @@ def list_inputs(sources):
 def zone_frames(files, size):
     w, h = size
     for f in files:
-        for fr in imageio.get_reader(f):
+        # lecteur ffmpeg imposé : sans lui, imageio peut choisir un autre format et lire du bruit
+        for fr in imageio.get_reader(f, format='FFMPEG'):
             fr = np.asarray(fr)[..., :3]
             if fr.shape[:2] != (h, w):
                 fr = np.asarray(Image.fromarray(fr).resize((w, h), Image.LANCZOS))
@@ -328,7 +329,7 @@ def main():
     tl = Timeline(dates)
     span = [(dates[min(i + 1, len(dates) - 1)] - dates[i]) for i in range(len(dates))]
 
-    writer = imageio.get_writer(a.sortie, fps=a.fps, codec='libx264', quality=None, macro_block_size=8, pixelformat='yuv420p', ffmpeg_params=['-crf', '18', '-preset', 'veryfast', '-movflags', '+faststart'])
+    writer = imageio.get_writer(a.sortie, format='FFMPEG', fps=a.fps, codec='libx264', quality=None, macro_block_size=8, pixelformat='yuv420p', ffmpeg_params=['-crf', '18', '-preset', 'veryfast', '-movflags', '+faststart'])
 
     def emit(rgb, i, frac):
         img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).convert('RGBA')
