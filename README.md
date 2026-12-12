@@ -6,7 +6,7 @@ Une vidéo de l'indice de végétation EVI2, composite par composite, sur la Fra
 
 https://github.com/user-attachments/assets/ac81c831-0218-4a68-a0e2-0dd2c38fa332
 
-**[Télécharger la vidéo complète en pleine qualité](https://github.com/labcoqarm/evi2-france-video/releases/latest/download/france_evi2.mp4)** (MP4, 1080 x 1080, 67 Mo)
+La vidéo complète en pleine qualité se télécharge ici : [france_evi2.mp4](https://github.com/labcoqarm/evi2-france-video/releases/latest/download/france_evi2.mp4) (MP4, 1080 x 1080, 67 Mo).
 
 ## Ce que montre la vidéo
 
@@ -20,17 +20,18 @@ La vidéo est carrée (1080 x 1080 px) pour rester lisible sur un téléphone co
 
 ## Méthode
 
-- Indice : EVI2 = 2,5 × (PIR − R) / (PIR + 2,4 × R + 1) (Jiang et al. 2008), calculé sur les réflectances rouge et proche infrarouge de MOD13Q1 v6.1 (250 m). Contrairement au NDVI, l'EVI2 sature moins sur les couverts denses, ce qui compte pour la Guyane.
-- Qualité : seuls les pixels « bons » ou « marginaux » (SummaryQA ≤ 1) sont gardés. La neige (SummaryQA = 2) est affichée en blanc. Les trous laissés par les nuages sont comblés par la médiane des composites voisins (± 1), et ce qui reste vide est affiché en gris.
-- Limites des territoires : US Dept. of State LSIB 2017. Les plans d'eau (occurrence JRC Global Surface Water ≥ 50 %) sont retirés.
-- Projections : chaque territoire est exporté dans la sienne (Lambert-93 pour la métropole, UTM pour les DROM). Python assemble ensuite les six vidéos, sans reprojection.
+L'indice est l'EVI2 = 2,5 × (PIR − R) / (PIR + 2,4 × R + 1) (Jiang et al. 2008), calculé sur les réflectances rouge et proche infrarouge de MOD13Q1 v6.1 (250 m). Il sature moins que le NDVI sur les couverts denses, ce qui compte pour la Guyane.
+
+Seuls les pixels « bons » ou « marginaux » (SummaryQA ≤ 1) sont gardés, et la neige (SummaryQA = 2) est affichée en blanc. Les trous laissés par les nuages sont comblés par la médiane des composites voisins (± 1) ; ce qui reste vide apparaît en gris.
+
+Les limites des territoires viennent de la LSIB 2017 du Département d'État américain, et les plans d'eau (occurrence JRC Global Surface Water ≥ 50 %) sont retirés. Chaque territoire est exporté dans sa propre projection, Lambert-93 pour la métropole et UTM pour les DROM, puis Python assemble les six vidéos sans reprojection.
 
 ## Refaire la vidéo
 
-1. Masques (GEE, environ 2 min). Colle `france_evi2_video.js` dans le Code Editor de Google Earth Engine. Remplace `assetDir` par ton propre projet Cloud, laisse `etape: 1`, clique sur Run puis sur Run all dans Tasks.
-2. Vidéos (GEE, de 2 à 5 h). Passe à `etape: 2` et relance. Le script crée 36 tâches (6 territoires × 6 tranches de 5 ans) et le CSV des dates, qui arrivent dans le dossier `GEE_exports` de Google Drive.
-3. Téléchargement. Télécharge ce dossier Drive dans `GEE_exports/` à côté des scripts. Les sous-dossiers du zip de Drive sont acceptés.
-4. Montage (Python, environ 5 min). Installe les dépendances avec `pip install imageio imageio-ffmpeg pillow matplotlib numpy`, puis lance `python habillage_video.py`. Sans argument, le script prend `GEE_exports` et le CSV trouvé dedans, ce qui permet de le lancer avec le bouton Run de Spyder.
+1. Masques (GEE, environ 2 min). Coller `france_evi2_video.js` dans le Code Editor de Google Earth Engine, remplacer `assetDir` par son propre projet Cloud, laisser `etape: 1`, puis cliquer sur Run et sur Run all dans Tasks.
+2. Vidéos (GEE, de 2 à 5 h). Passer à `etape: 2` et relancer. Le script crée 36 tâches (6 territoires × 6 tranches de 5 ans) et le CSV des dates, qui arrivent dans le dossier `GEE_exports` de Google Drive.
+3. Téléchargement. Télécharger ce dossier Drive dans `GEE_exports/`, à côté des scripts. Les sous-dossiers du zip de Drive sont acceptés.
+4. Montage (Python, environ 5 min). Installer les dépendances avec `pip install imageio imageio-ffmpeg pillow matplotlib numpy`, puis lancer `python habillage_video.py`. Sans argument, le script prend `GEE_exports` et le CSV trouvé dedans, ce qui permet de le lancer avec le bouton Run de Spyder.
 
 `python habillage_video.py --max 10` fait un essai rapide sur 10 composites. `--cps 3` ralentit la vidéo, et `--sans-echelle` et `--sans-nord` retirent les barres d'échelle et les flèches du nord.
 
